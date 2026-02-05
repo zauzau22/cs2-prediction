@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Protected Prediction</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .box {
+        background: #020617;
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        width: 340px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        margin-top: 10px;
+        font-size: 15px;
+    }
+
+    button {
+        margin-top: 12px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 6px;
+        background: #38bdf8;
+        color: #020617;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .error {
+        color: #f87171;
+        margin-top: 8px;
+        display: none;
+        font-size: 14px;
+    }
+
+    .envelope {
+        width: 260px;
+        height: 160px;
+        background: #1e293b;
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        text-align: center;
+        padding-top: 60px;
+        transition: transform 0.3s;
+        margin: auto;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    .envelope::before {
+        content: "📩";
+        font-size: 50px;
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .content {
+        display: none;
+        background: #020617;
+        padding: 20px;
+        border-radius: 10px;
+        width: 340px;
+        text-align: center;
+        margin: auto;
+    }
+
+    .timer {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #f87171;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 12px;
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="passwordBox">
+    <h3>🔐 Enter Password</h3>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Unlock</button>
+    <div class="error" id="error">Wrong password</div>
+</div>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()" style="display:none;">
+    Click to Open
+</div>
+
+<div class="content" id="content">
+    <h3>CS2 MATCH</h3>
+    <p><strong>Ecstatic vs GenOne</strong></p>
+    <p>Prediction:</p>
+    <p><strong>Map 1 – Ecstatic WINNER</strong></p>
+
+    <div class="timer">
+        Auto close in <span id="countdown">60</span> seconds
+    </div>
+
+    <a href="https://example.com" target="_blank">Open Betting Link</a>
+</div>
+
+<script>
+const correctPassword = "gokushima"; // 🔑 PASSWORD
+let timeLeft = 60;
+let countdownInterval;
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("passwordBox").style.display = "none";
+        document.getElementById("envelope").style.display = "block";
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+function openEnvelope() {
+    document.getElementById("envelope").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    countdownInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("countdown").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdownInterval);
+            window.close();
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
